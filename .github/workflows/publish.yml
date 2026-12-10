@@ -1,0 +1,73 @@
+name: Publish
+
+# Runs when a release is published on GitHub. It publishes with PyPI's "trusted publishing":
+# GitHub proves to PyPI which repository, workflow and environment is publishing, so no PyPI
+# password or token is stored anywhere. Each package publishes from an environment of its own
+# (pypi-django, pypi-flask, ...), as PyPI registers one trusted publisher per package.
+#
+# The tag of the release says what is published:
+#   1.2.0          every package; each must have the version 1.2.0
+#   django-1.2.1   one package (packages/django), which must have the version 1.2.1
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  plan:
+    name: Packages of the release
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.plan.outputs.packages }}
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: plan
+        run: |
+          tag="$GITHUB_REF_NAME"
+          if [[ "$tag" =~ ^[0-9] ]]; then
+            version="$tag"
+            packages="$(ls -d packages/*/ | xargs -n1 basename | jq -R . | jq -cs .)"
+          elif [[ "$tag" =~ ^([a-z]+)-([0-9].*)$ ]] && [ -d "packages/${BASH_REMATCH[1]}" ]; then
+            version="${BASH_REMATCH[2]}"
+            packages="$(jq -cn --arg p "${BASH_REMATCH[1]}" '[$p]')"
+          else
+            echo "The tag $tag is neither <version> nor <package>-<version> of a folder in packages/." >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+          echo "Publishing $packages, version $version"
+
+  publish:
+    name: Publish newsman-bridge-${{ matrix.package }} on PyPI
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.plan.outputs.packages) }}
+    environment:
+      name: pypi-${{ matrix.package }}
+      url: https://pypi.org/p/newsman-bridge-${{ matrix.package }}
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - name: The tag is the version of the package
+        env:
+          PACKAGE: ${{ matrix.package }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          version="$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' packages/"$PACKAGE"/src/newsman_bridge_"$PACKAGE"/_version.py)"
+          if [ "$version" != "$VERSION" ]; then
+            echo "The release is for version $VERSION, but newsman-bridge-$PACKAGE has $version." >&2
+            exit 1
+          fi
+      - name: Build
+        run: |
+          uv build --no-sources --out-dir dist "packages/${{ matrix.package }}"
+          uvx twine check --strict dist/*
+      - uses: pypa/gh-action-pypi-publish@release/v1

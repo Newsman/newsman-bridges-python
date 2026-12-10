@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags-ignore: ['**']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The workspace takes the SDK from the folder beside it (../newsman-sdk-python), so every job
+# checks out both repositories side by side.
+jobs:
+  workspace:
+    name: Bridges on Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13', '3.14']
+    services:
+      # For the tests of the Celery rate limiter, which share their count through Redis.
+      redis:
+        image: redis:8
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 2s --health-timeout 3s --health-retries 15
+    env:
+      NEWSMAN_TEST_REDIS_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: newsman-bridges-python
+      - uses: actions/checkout@v7
+        with:
+          repository: Newsman/newsman-sdk-python
+          path: newsman-sdk-python
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      # "--locked" installs exactly the versions of uv.lock.
+      - name: Install
+        working-directory: newsman-bridges-python
+        run: uv sync --all-packages --locked
+      - name: Coding standard, types, tests
+        working-directory: newsman-bridges-python
+        run: uv run tools/check.py
+
+  airflow:
+    # Airflow pins too much to share the environment of the workspace: it gets its own.
+    name: Airflow provider
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: newsman-bridges-python
+      - uses: actions/checkout@v7
+        with:
+          repository: Newsman/newsman-sdk-python
+          path: newsman-sdk-python
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: '3.13'
+      - name: Install
+        working-directory: newsman-bridges-python/packages/airflow
+        run: |
+          uv venv
+          uv pip install -e . -e ../../../newsman-sdk-python mypy pytest
+      - name: Types
+        working-directory: newsman-bridges-python/packages/airflow
+        run: .venv/bin/mypy src
+      - name: Tests
+        working-directory: newsman-bridges-python/packages/airflow
+        run: .venv/bin/python -m pytest tests
+
+  build:
+    name: Build the packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - name: Build every package and check what PyPI will show
+        run: |
+          for package in packages/*/; do
+            uv build --no-sources --out-dir dist "$package"
+          done
+          uvx twine check --strict dist/*

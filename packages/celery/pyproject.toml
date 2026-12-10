@@ -19,7 +19,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "newsman-sdk>=1.0.0.dev0,<2",
+    "newsman-sdk>=1.0.0,<2",
     "celery>=5.4",
 ]
 

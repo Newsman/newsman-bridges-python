@@ -20,7 +20,7 @@ classifiers = [
 ]
 # Starlette is what the package uses; FastAPI is built on it, so the same objects work there.
 dependencies = [
-    "newsman-sdk[async]>=1.0.0.dev0,<2",
+    "newsman-sdk[async]>=1.0.0,<2",
     "starlette>=0.40",
 ]
 
