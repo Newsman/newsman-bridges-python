@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "newsman-bridge-litestar"
+dynamic = ["version"]
+description = "NewsMAN for Litestar: a plugin that gives the async client and the mailer as dependencies, a webhook route, the tracking script."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "NewsMAN" }]
+keywords = ["newsman", "litestar", "email", "newsletter", "sms", "remarketing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = [
+    "newsman-sdk[async]>=1.0.0.dev0,<2",
+    "litestar>=2.12",
+]
+
+[project.urls]
+Homepage = "https://www.newsman.com"
+Repository = "https://github.com/Newsman/newsman-bridges-python/tree/main/packages/litestar"
+Issues = "https://github.com/Newsman/newsman-bridges-python/issues"
+
+[tool.hatch.version]
+path = "src/newsman_bridge_litestar/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newsman_bridge_litestar"]

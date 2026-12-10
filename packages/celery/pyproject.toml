@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "newsman-bridge-celery"
+dynamic = ["version"]
+description = "NewsMAN for Celery: tasks that import subscribers and sync orders in the background, and a rate limiter shared through Redis."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "NewsMAN" }]
+keywords = ["newsman", "celery", "redis", "newsletter", "remarketing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Celery",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = [
+    "newsman-sdk>=1.0.0.dev0,<2",
+    "celery>=5.4",
+]
+
+[project.optional-dependencies]
+# For RedisRateLimiter.
+redis = ["redis>=5"]
+
+[project.urls]
+Homepage = "https://www.newsman.com"
+Repository = "https://github.com/Newsman/newsman-bridges-python/tree/main/packages/celery"
+Issues = "https://github.com/Newsman/newsman-bridges-python/issues"
+
+[tool.hatch.version]
+path = "src/newsman_bridge_celery/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newsman_bridge_celery"]

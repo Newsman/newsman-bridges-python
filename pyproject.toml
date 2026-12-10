@@ -1,0 +1,64 @@
+# The root of the workspace: it is not a package. Each bridge is a package in packages/<name>
+# with its own pyproject.toml; the ones listed under "exclude" are not installed with pip the
+# usual way (or pin so much that they need an environment of their own) and are worked on from
+# their own folder.
+[project]
+name = "newsman-bridges-python"
+version = "0"
+description = "Bridges between the NewsMAN Python SDK and Python frameworks and platforms."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+exclude = ["packages/airflow"]
+
+[tool.uv.sources]
+# The SDK is taken from the folder beside this one until it is on PyPI:
+# git clone https://github.com/Newsman/newsman-sdk-python ../newsman-sdk-python
+newsman-sdk = { path = "../newsman-sdk-python", editable = true }
+
+[dependency-groups]
+dev = [
+    "celery-types>=0.26.0",
+    "django-stubs>=6.0.9",
+    "fastapi>=0.162.5",
+    "httpx>=0.29.0",
+    "httpx2>=2.14.0",
+    "litestar>=2.25.0",
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "redis>=8.1.0",
+    "ruff>=0.14",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers --strict-config --import-mode=importlib"
+xfail_strict = true
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "PT", "RET", "PIE", "PERF", "RUF", "S", "T20", "BLE", "FA"]
+ignore = ["S101", "SIM108", "RET505", "PERF203"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "T20", "N802", "N817", "B018", "PT011", "BLE001"]
+"tools/**" = ["T20", "S603", "S607"]
+
+[tool.ruff.lint.flake8-builtins]
+ignorelist = ["list", "type", "filter", "all", "id", "format", "help", "input"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["newsman"]
+known-first-party = ["newsman_bridge_*"]

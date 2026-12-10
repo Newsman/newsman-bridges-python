@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "newsman-bridge-airflow"
+dynamic = ["version"]
+description = "NewsMAN for Apache Airflow: a connection type, a hook, operators that import subscribers and sync orders, and a sensor that waits for imports."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "NewsMAN" }]
+keywords = ["newsman", "airflow", "airflow-provider", "newsletter", "remarketing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Apache Airflow",
+    "Framework :: Apache Airflow :: Provider",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = [
+    "newsman-sdk>=1.0.0.dev0,<2",
+    "apache-airflow>=3.1",
+]
+
+[project.urls]
+Homepage = "https://www.newsman.com"
+Repository = "https://github.com/Newsman/newsman-bridges-python/tree/main/packages/airflow"
+Issues = "https://github.com/Newsman/newsman-bridges-python/issues"
+
+# How Airflow finds the provider: it calls this function and reads what it returns.
+[project.entry-points.apache_airflow_provider]
+provider_info = "newsman_bridge_airflow.get_provider_info:get_provider_info"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "ruff>=0.14",
+]
+
+[tool.hatch.version]
+path = "src/newsman_bridge_airflow/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newsman_bridge_airflow"]
+
+# This package is not part of the uv workspace (Airflow pins too much to share an environment
+# with the other bridges), so the settings of the root pyproject.toml are repeated here.
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers --strict-config --import-mode=importlib"
+xfail_strict = true
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unreachable = true
+
+# Used only for the connection form of Airflow 3.1, which brings them or stands in for them.
+[[tool.mypy.overrides]]
+module = ["flask_appbuilder.*", "flask_babel.*", "wtforms.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "A", "C4", "SIM", "PT", "RET", "PIE", "PERF", "RUF", "S", "T20", "BLE", "FA"]
+ignore = ["S101", "SIM108", "RET505", "PERF203"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S", "T20", "N802", "N817", "B018", "PT011", "BLE001"]
+
+[tool.ruff.lint.flake8-builtins]
+ignorelist = ["list", "type", "filter", "all", "id", "format", "help", "input"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["newsman"]
+known-first-party = ["newsman_bridge_*"]

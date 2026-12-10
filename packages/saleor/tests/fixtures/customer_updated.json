@@ -1,0 +1,14 @@
+{
+  "headers": {
+    "Content-Type": "application/json",
+    "User-Agent": "Saleor/3.23",
+    "Saleor-Event": "customer_updated",
+    "Saleor-Domain": "127.0.0.1:8190",
+    "Saleor-Signature": "eyJhbGciOiJSUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il0sImtpZCI6Ik1nU2Zsa3k3SVI0STMyY1VadEF6U0ozVnVtU3BUWXlkQ0JySVVBNFRmMHciLCJ0eXAiOiJKV1QifQ..JrtCDR1Ha9v2TSeMWTT90TBMNx0xD0eqeqHlz6aJIowL0WU9pPcLVXXgAWoTN22d79jb9OZcovRfh4yM1JWBzKb7moUTPzf69QSZOrW6BlOdqEBUPpteNuXVdhxk5Jlftn2_-TGExXdJzaYyFu04CzMpfdCTGamBOydFN4ZAcepGF92anygg7fKb6s78-xR3qnLX2lCSlJbNzvudt5_pUts9uiOz-JtQ6c5zDw9WhD4Q-I0N5yt98XYX1DNgSLjtQQ8l2GIJ6-A4TphWeu4kKrS-allb5so8niHbIeFUD725tMe3SA22Dh52DI4ZWZW691lyFuUEk1jrsayDsaPE2Q",
+    "Saleor-Api-Url": "http://127.0.0.1:8190/graphql/",
+    "X-Saleor-Event": "customer_updated",
+    "X-Saleor-Domain": "127.0.0.1:8190",
+    "X-Saleor-Signature": "eyJhbGciOiJSUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il0sImtpZCI6Ik1nU2Zsa3k3SVI0STMyY1VadEF6U0ozVnVtU3BUWXlkQ0JySVVBNFRmMHciLCJ0eXAiOiJKV1QifQ..JrtCDR1Ha9v2TSeMWTT90TBMNx0xD0eqeqHlz6aJIowL0WU9pPcLVXXgAWoTN22d79jb9OZcovRfh4yM1JWBzKb7moUTPzf69QSZOrW6BlOdqEBUPpteNuXVdhxk5Jlftn2_-TGExXdJzaYyFu04CzMpfdCTGamBOydFN4ZAcepGF92anygg7fKb6s78-xR3qnLX2lCSlJbNzvudt5_pUts9uiOz-JtQ6c5zDw9WhD4Q-I0N5yt98XYX1DNgSLjtQQ8l2GIJ6-A4TphWeu4kKrS-allb5so8niHbIeFUD725tMe3SA22Dh52DI4ZWZW691lyFuUEk1jrsayDsaPE2Q"
+  },
+  "body": "{\"user\": {\"email\": \"sdk-saleor-2@newsman.dev\", \"firstName\": \"Ioana\", \"lastName\": \"Trial\"}}"
+}

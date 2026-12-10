@@ -1,0 +1,14 @@
+{
+  "headers": {
+    "Content-Type": "application/json",
+    "User-Agent": "Saleor/3.23",
+    "Saleor-Event": "order_created",
+    "Saleor-Domain": "127.0.0.1:8190",
+    "Saleor-Signature": "eyJhbGciOiJSUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il0sImtpZCI6Ik1nU2Zsa3k3SVI0STMyY1VadEF6U0ozVnVtU3BUWXlkQ0JySVVBNFRmMHciLCJ0eXAiOiJKV1QifQ..fSu9An66y4mRKjsRQ1UvdPoY87nvqFPeP6NG8EeVK21Bblkq8Ik0LTj9HKclI_s-_pAEpYAFJKgq97wqlNQtqZaTeOoM_mJBcc7kZuLfBB9OHUemKO_F1EWeZHpzPq1OvmTbJLbCIWqoDNrJZxuOn7dWSWVap8uRl3121akHkBbftrKrNYLkGjmhfRcBz3HNg1FOkVXHF9yX3DX3NqntpPvIR3waCVOyO0HDB5AyHngCOzn1mux6SKa3YMwENM5r5_Ok65S9elGbWdbsJD_344XtCQgsT9imGrapjBfAC5unp56oPhL0oviPyoUEGC-b_FTpNsWorgpmAn-gbFkvvQ",
+    "Saleor-Api-Url": "http://127.0.0.1:8190/graphql/",
+    "X-Saleor-Event": "order_created",
+    "X-Saleor-Domain": "127.0.0.1:8190",
+    "X-Saleor-Signature": "eyJhbGciOiJSUzI1NiIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il0sImtpZCI6Ik1nU2Zsa3k3SVI0STMyY1VadEF6U0ozVnVtU3BUWXlkQ0JySVVBNFRmMHciLCJ0eXAiOiJKV1QifQ..fSu9An66y4mRKjsRQ1UvdPoY87nvqFPeP6NG8EeVK21Bblkq8Ik0LTj9HKclI_s-_pAEpYAFJKgq97wqlNQtqZaTeOoM_mJBcc7kZuLfBB9OHUemKO_F1EWeZHpzPq1OvmTbJLbCIWqoDNrJZxuOn7dWSWVap8uRl3121akHkBbftrKrNYLkGjmhfRcBz3HNg1FOkVXHF9yX3DX3NqntpPvIR3waCVOyO0HDB5AyHngCOzn1mux6SKa3YMwENM5r5_Ok65S9elGbWdbsJD_344XtCQgsT9imGrapjBfAC5unp56oPhL0oviPyoUEGC-b_FTpNsWorgpmAn-gbFkvvQ"
+  },
+  "body": "{\"order\": {\"number\": \"22\", \"status\": \"UNFULFILLED\", \"created\": \"2026-12-08T23:06:35.433851+00:00\", \"userEmail\": \"sdk-saleor-3@newsman.dev\", \"user\": {\"email\": \"sdk-saleor-3@newsman.dev\", \"firstName\": \"\", \"lastName\": \"\"}, \"billingAddress\": {\"firstName\": \"Ana\", \"lastName\": \"Trial\", \"phone\": \"+40712345678\"}, \"shippingAddress\": {\"firstName\": \"Ana\", \"lastName\": \"Trial\", \"phone\": \"+40712345678\"}, \"total\": {\"gross\": {\"amount\": 45.37, \"currency\": \"USD\"}}, \"shippingPrice\": {\"gross\": {\"amount\": 0.0}}, \"voucherCode\": \"FREESHIPPING\", \"lines\": [{\"quantity\": 2, \"productSku\": \"328223580\", \"productVariantId\": \"UHJvZHVjdFZhcmlhbnQ6MzQ4\", \"undiscountedUnitPrice\": {\"gross\": {\"amount\": 20.0}}, \"undiscountedTotalPrice\": {\"gross\": {\"amount\": 40.0}}, \"totalPrice\": {\"gross\": {\"amount\": 40.0}}, \"variant\": {\"product\": {\"id\": \"UHJvZHVjdDoxMzQ=\"}}}, {\"quantity\": 3, \"productSku\": null, \"productVariantId\": \"UHJvZHVjdFZhcmlhbnQ6Mzg0\", \"undiscountedUnitPrice\": {\"gross\": {\"amount\": 1.99}}, \"undiscountedTotalPrice\": {\"gross\": {\"amount\": 5.97}}, \"totalPrice\": {\"gross\": {\"amount\": 5.37}}, \"variant\": {\"product\": {\"id\": \"UHJvZHVjdDoxNTI=\"}}}]}}"
+}

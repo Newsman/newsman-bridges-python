@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "newsman-bridge-fastapi"
+dynamic = ["version"]
+description = "NewsMAN for FastAPI and Starlette: the async client as a dependency, a webhook route, transactional email in background tasks, the tracking script."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "NewsMAN" }]
+keywords = ["newsman", "fastapi", "starlette", "email", "newsletter", "sms", "remarketing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+# Starlette is what the package uses; FastAPI is built on it, so the same objects work there.
+dependencies = [
+    "newsman-sdk[async]>=1.0.0.dev0,<2",
+    "starlette>=0.40",
+]
+
+[project.urls]
+Homepage = "https://www.newsman.com"
+Repository = "https://github.com/Newsman/newsman-bridges-python/tree/main/packages/fastapi"
+Issues = "https://github.com/Newsman/newsman-bridges-python/issues"
+
+[tool.hatch.version]
+path = "src/newsman_bridge_fastapi/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newsman_bridge_fastapi"]

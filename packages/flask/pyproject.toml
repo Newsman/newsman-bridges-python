@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "newsman-bridge-flask"
+dynamic = ["version"]
+description = "NewsMAN for Flask: a configured client, transactional email, a webhook route, the tracking script in templates, the newsman command."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "NewsMAN" }]
+keywords = ["newsman", "flask", "email", "newsletter", "sms", "remarketing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Flask",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = [
+    "newsman-sdk>=1.0.0.dev0,<2",
+    "Flask>=3.0",
+]
+
+[project.urls]
+Homepage = "https://www.newsman.com"
+Repository = "https://github.com/Newsman/newsman-bridges-python/tree/main/packages/flask"
+Issues = "https://github.com/Newsman/newsman-bridges-python/issues"
+
+[tool.hatch.version]
+path = "src/newsman_bridge_flask/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newsman_bridge_flask"]

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "newsman-bridge-saleor"
+dynamic = ["version"]
+description = "NewsMAN for Saleor: webhook queries, signature check and mappers that turn Saleor's order and customer events into NewsMAN orders and subscribers."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "NewsMAN" }]
+keywords = ["newsman", "saleor", "webhook", "newsletter", "remarketing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = [
+    "newsman-sdk>=1.0.0.dev0,<2",
+]
+
+[project.urls]
+Homepage = "https://www.newsman.com"
+Repository = "https://github.com/Newsman/newsman-bridges-python/tree/main/packages/saleor"
+Issues = "https://github.com/Newsman/newsman-bridges-python/issues"
+
+[tool.hatch.version]
+path = "src/newsman_bridge_saleor/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newsman_bridge_saleor"]
