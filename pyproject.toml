@@ -17,7 +17,7 @@ members = ["packages/*"]
 exclude = ["packages/airflow"]
 
 [tool.uv.sources]
-# The SDK is taken from the folder beside this one until it is on PyPI:
+# The SDK is taken from the folder beside this one, so a change to both can be tried together:
 # git clone https://github.com/Newsman/newsman-sdk-python ../newsman-sdk-python
 newsman-sdk = { path = "../newsman-sdk-python", editable = true }
 

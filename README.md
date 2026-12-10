@@ -20,12 +20,13 @@ Odoo and Frappe have repositories of their own, as their platforms install them:
 Pyramid, Tornado, aiohttp and Sanic need no package: the webhook helpers of the
 [SDK](https://github.com/Newsman/newsman-sdk-python) are enough.
 
-Nothing is published on PyPI yet.
+Every package is on PyPI: `pip install newsman-bridge-<name>`, for example
+`pip install newsman-bridge-django`. It installs the SDK with it.
 
 ## Working here
 
 ```sh
-# The SDK is taken from the folder beside this one until it is on PyPI.
+# The SDK is taken from the folder beside this one, so a change to both can be tried together.
 git clone https://github.com/Newsman/newsman-sdk-python ../newsman-sdk-python
 uv sync --all-packages     # one environment with every bridge of the workspace
 uv run tools/check.py      # formatting, linter, types, tests
